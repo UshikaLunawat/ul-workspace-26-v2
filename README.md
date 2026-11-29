@@ -1,7 +1,13 @@
 # ForgeAI - the agent that builds agents
 
-**Live demo:** https://forgeai-production-64e05d04.up.railway.app - browse both demo runs, chat with the
-generated agents, and (with the reviewer access code) build a new agent from your own brief and documents.
+| | |
+|---|---|
+| **Demo video** | [Watch the recorded demo (Google Drive)](https://drive.google.com/file/d/1RRMWGL5ZNOyVeBWD6IJlJ5dD8ITIQbya/view?usp=drive_link) |
+| **Hosted app** | https://forgeai-production-64e05d04.up.railway.app |
+| **Repository** | https://github.com/UshikaLunawat/ul-workspace-26-v2 |
+
+The hosted app lets you browse both demo runs and the unseen-brief rehearsal, chat with the generated
+agents, and (with the reviewer access code) build a new agent from your own brief and documents.
 
 Give ForgeAI a one-paragraph brief and a folder of documents. Unattended, it:
 
