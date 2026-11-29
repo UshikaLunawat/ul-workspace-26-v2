@@ -60,3 +60,23 @@ def test_chat_fails_fast_instead_of_waiting_for_quota():
     except LLMError as e:
         assert "quota" in str(e)
     assert time.time() - t0 < 5
+
+
+def test_each_web_build_gets_its_own_budget_clock():
+    """The web UI keeps one client for hours; a new build must not inherit its age or token count
+    (found while rehearsing the live demo: 'time budget exhausted (15641s > 7200s)' on the first call)."""
+    llm = LLM(load_config(overrides={"cache": False}), backend=DailyCappedBackend())
+    import pytest
+
+    from forgeai.llm import BudgetExceeded
+
+    llm.ledger.started -= 10 * 3600  # the server has been up for ten hours
+    llm.complete("s", "p", stage="chat", role="agent", enforce_budget=False)  # chat traffic meanwhile
+    with pytest.raises(BudgetExceeded):  # the bug: a build on the shared client fails at once
+        llm.complete("s", "p", stage="agent.test", role="agent")
+    run = llm.fresh_run()
+    assert run.ledger.elapsed < 5 and run.ledger.total_tokens == 0
+    run.ledger.check()  # does not raise
+    assert run._exhausted is llm._exhausted and run._exhausted  # quota knowledge is shared
+    run.complete("s", "p3", stage="agent.test", role="agent")
+    assert [m for m, _ in run.backend.calls].count("openai/gpt-oss-20b") == 1  # capped model still skipped

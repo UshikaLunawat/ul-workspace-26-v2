@@ -520,6 +520,14 @@ class LLM:
         )
         self._exhausted: dict[str, float] = {}  # model -> time its daily quota frees up
 
+    def fresh_run(self) -> "LLM":
+        """A client for one new run: same backend and quota knowledge, but its own budget clock and
+        token count. A long-lived process (the web UI) must not charge every build for the time and
+        tokens of everything that ran before it."""
+        run = LLM(self.cfg, backend=self.backend)
+        run._exhausted = self._exhausted  # shared: a provider's daily cap applies to every run
+        return run
+
     def models_for(self, role: str) -> list[tuple[str, str | None]]:
         """Ordered model pool for a role: the primary model first, then daily-limit fallbacks.
         Config values may be a single model or a list."""

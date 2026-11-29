@@ -1078,7 +1078,7 @@ def page_build():
                 from forgeai.pipeline import draft_questions
 
                 try:
-                    b["qa"] = draft_questions(b["brief"], b["docs"], get_llm())
+                    b["qa"] = draft_questions(b["brief"], b["docs"], get_llm().fresh_run())
                 except Exception as e:
                     st.error(f"Couldn't prepare the questions: {e}")
                     if st.button("Start over"):
@@ -1104,7 +1104,7 @@ def page_build():
                 from forgeai.pipeline import build
 
                 try:
-                    out = build(b["brief"], b["docs"], RUNS / b["name"], get_llm(), unattended=True, preset_answers=b["answers"], stop_after_requirements=True, log=s.write)
+                    out = build(b["brief"], b["docs"], RUNS / b["name"], get_llm().fresh_run(), unattended=True, preset_answers=b["answers"], stop_after_requirements=True, log=s.write)
                 except Exception as e:
                     s.update(label="Couldn't write the requirements", state="error")
                     st.error(str(e))
@@ -1147,7 +1147,7 @@ def page_build():
         st.caption("Keep this tab open. On free-tier rate limits a build takes 20 to 40 minutes.")
         with st.status("Building, testing and improving the agent...", expanded=True) as s:
             try:
-                res = build(b["brief"], b["docs"], RUNS / b["name"], get_llm(), unattended=True, approved_requirements=b.get("approved"), log=s.write)
+                res = build(b["brief"], b["docs"], RUNS / b["name"], get_llm().fresh_run(), unattended=True, approved_requirements=b.get("approved"), log=s.write)
                 s.update(label=f"Done: {pct(res['scorecard']['pass_rate'])} of tests pass, {pct(res['scorecard']['holdout_pass_rate'])} on holdout", state="complete", expanded=False)
                 b["step"] = "done"
                 b["result"] = res
