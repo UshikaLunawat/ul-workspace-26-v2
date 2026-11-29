@@ -37,7 +37,7 @@ from forgeai.llm import LLM, LLMError, detect_backend  # noqa: E402
 
 RUNS = ROOT / "runs"
 UPLOADS = ROOT / "scratch" / "uploads"
-REPO = "https://github.com/UshikaLunawat/ul-workspace-26"
+REPO = "https://github.com/UshikaLunawat/ul-workspace-26-v2"
 CHAT_LIMIT = int(os.environ.get("FORGEAI_CHAT_LIMIT", "30"))
 CAT_LABEL = {"retrieval_miss": "Retrieval miss", "prompt_defect": "Prompt defect", "hallucination": "Hallucination", "wrong_refusal": "Wrong refusal"}
 TYPE_LABEL = {"single": "Single document", "cross": "Two documents", "ambiguous": "Ambiguous phrasing", "refusal": "Must refuse",
